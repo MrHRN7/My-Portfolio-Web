@@ -1,0 +1,18 @@
+# nr.dev — Hamidreza Nouri
+
+> Personal Persian (RTL) full-stack web developer portfolio showcasing selected projects, technical skills, work experience, and contact links.
+
+## Site
+
+- [Homepage](https://nr-projects.ir/): Introduction, bio, featured stats, and navigation to projects, skills, experience, about, and contact sections.
+- [Sitemap](https://nr-projects.ir/sitemap.xml): XML sitemap of public pages.
+
+## Profiles
+
+- [GitHub](https://github.com/MrHRN7): Open-source repositories and coding activity.
+- [Telegram](https://t.me/hamiidreza_nr): Direct messaging link.
+- [Instagram](https://instagram.com/hamiidreza.nr): Public social profile.
+
+## Optional
+
+- [Robots](https://nr-projects.ir/robots.txt): Crawler directives.

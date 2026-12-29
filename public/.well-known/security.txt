@@ -1,0 +1,4 @@
+Contact: mailto:hrn.master22@gmail.com
+Expires: 2027-12-27T00:00:00.000Z
+Preferred-Languages: fa, en
+Canonical: https://nr-projects.ir/.well-known/security.txt

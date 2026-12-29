@@ -1,0 +1,16 @@
+{
+  "platform": "node",
+  "port": 3000,
+  "node": {
+    "version": "22"
+  },
+  "build": {
+    "location": "iran"
+  },
+  "disks": [
+    {
+      "name": "my-projects-disk",
+      "mountTo": "data"
+    }
+  ]
+}

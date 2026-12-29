@@ -1,0 +1,27 @@
+/node_modules/
+/dist/
+/build/
+/coverage/
+/data/
+.git/
+.vercel/
+.aistudio/
+.DS_Store
+*.log
+*.zip
+.env
+.env.*
+!.env.example
+vercel.json
+bun.lock
+eslint.config.mjs
+firebase-applet-config.json
+firebase-blueprint.json
+firestore.rules
+security_spec.md
+
+# Unreferenced local reference screenshots
+public/assets/aistudio/Screenshot_2026-12-27-01-26-48-755_net.quetta.browser_5c944354.jpg
+public/assets/aistudio/Screenshot_2026-12-27-01-28-39-328_net.quetta.browser_8e14e0be.jpg
+public/assets/aistudio/Screenshot_2026-12-27-02-15-54-315_net.quetta.browser_13975197.jpg
+public/assets/aistudio/Screenshot_2026-12-27-02-23-59-054_net.quetta.browser_68434c85.jpg
