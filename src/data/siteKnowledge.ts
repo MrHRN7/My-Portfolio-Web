@@ -1,4 +1,4 @@
-import type { ExperienceItem, PageId, ProfileData, ProjectItem, SkillItem } from '../types/portfolio';
+import type { ExperienceItem, PageId, ProfileData, ProjectItem, SkillItem } from '../types/portfolio.ts';
 
 export interface SiteRouteKnowledge {
   id: PageId;

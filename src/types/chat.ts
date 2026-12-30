@@ -1,4 +1,4 @@
-import type { PageId } from './portfolio';
+import type { PageId } from './portfolio.ts';
 
 export type ChatRole = 'user' | 'assistant';
 export type ChatLanguage = 'fa' | 'en';
