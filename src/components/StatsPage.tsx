@@ -1,3 +1,4 @@
+import '@fontsource/jetbrains-mono/latin-400.css';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, GitFork, Heart, Loader2, Star } from 'lucide-react';
 import {

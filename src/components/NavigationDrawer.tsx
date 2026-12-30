@@ -268,7 +268,7 @@ export function NavigationDrawer({
             </button>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono-num text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-900 rounded-full border border-zinc-200 dark:border-zinc-800 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] tabular-nums text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-900 rounded-full border border-zinc-200 dark:border-zinc-800 whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
                 <span>{clockText}</span>
               </span>

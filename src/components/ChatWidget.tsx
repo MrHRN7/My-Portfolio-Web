@@ -48,6 +48,7 @@ interface ChatWidgetProps {
   skills: SkillItem[];
   experiences: ExperienceItem[];
   onNavigate: (page: PageId, projectSlug?: string) => void;
+  defaultOpen?: boolean;
 }
 
 const QUICK_PROMPTS: Array<{ label: string; text: string; lang: ChatLanguage }> = [
@@ -108,8 +109,9 @@ export function ChatWidget({
   skills,
   experiences,
   onNavigate,
+  defaultOpen = false,
 }: ChatWidgetProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [view, setView] = useState<'chat' | 'brief'>('chat');
   const [messages, setMessages] = useState<ChatMessage[]>(() => [createWelcomeMessage()]);
   const [input, setInput] = useState('');
@@ -436,7 +438,7 @@ export function ChatWidget({
           ref={launcherRef}
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="باز کردن دستیار مشاور پروژه nr.dev"
+          aria-label="باز کردن دستیار مشاور پروژه nr-projects"
           aria-expanded={open}
           data-testid="chat-launcher"
           className="fixed bottom-4 right-4 z-40 h-11 px-3.5 sm:px-4 rounded-xl inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 active:bg-violet-700 text-white shadow-lg shadow-black/25 border border-violet-500/40 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 whitespace-nowrap"
@@ -451,7 +453,7 @@ export function ChatWidget({
         <aside
           role="dialog"
           aria-modal="false"
-          aria-label="دستیار هوشمند مشاوره و پورتفولیو nr.dev"
+          aria-label="دستیار هوشمند مشاوره و پورتفولیو nr-projects"
           data-testid="chat-drawer"
           dir="rtl"
           className="fixed z-50 inset-x-2 bottom-2 sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-[410px] h-[min(86vh,680px)] sm:h-[min(600px,calc(100vh-5rem))] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/[0.98] dark:bg-[#111114]/[0.98] backdrop-blur-md text-zinc-900 dark:text-zinc-100 shadow-2xl shadow-black/40 overflow-hidden animate-page-in"
@@ -461,7 +463,7 @@ export function ChatWidget({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-bold text-zinc-900 dark:text-white truncate">
-                  مشاور هوشمند nr.dev
+                  مشاور هوشمند nr-projects
                 </h2>
               </div>
               <p className="text-[11px] text-zinc-500 truncate mt-0.5">{contextLabel}</p>

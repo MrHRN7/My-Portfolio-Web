@@ -28,26 +28,42 @@ export default defineConfig(() => {
           const assetsDir = path.join(distDir, 'assets');
           const htmlPath = path.join(distDir, 'index.html');
           if (fs.existsSync(assetsDir) && fs.existsSync(htmlPath)) {
+            let html = fs.readFileSync(htmlPath, 'utf8');
+
+            // Inline main CSS stylesheet to eliminate render-blocking network request (140-150ms savings)
+            // Production CSP already allows style-src 'self' 'unsafe-inline'.
+            const cssLinkMatch = html.match(
+              /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/i
+            );
+            if (cssLinkMatch) {
+              const cssRelPath = cssLinkMatch[1].replace(/^\//, '');
+              const cssFullPath = path.join(distDir, cssRelPath);
+              if (fs.existsSync(cssFullPath)) {
+                const cssContent = fs.readFileSync(cssFullPath, 'utf8').trim();
+                if (cssContent.length > 0 && cssContent.length < 150_000) {
+                  html = html.replace(cssLinkMatch[0], () => `<style>${cssContent}</style>`);
+                }
+              }
+            }
+
             const files = fs.readdirSync(assetsDir);
             const preloadTargets = files.filter((f) =>
-              /^vazirmatn-arabic-(400|700)-normal-.*\.woff2$/.test(f)
+              /^vazirmatn-arabic-(400|500|700)-normal-.*\.woff2$/.test(f)
             );
             if (preloadTargets.length > 0) {
-              const html = fs.readFileSync(htmlPath, 'utf8');
               const tags = preloadTargets
+                .filter((f) => !html.includes(`href="/assets/${f}" />`))
                 .map(
                   (f) =>
                     `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${f}" />`
                 )
                 .join('\n');
-              if (!html.includes('vazirmatn-arabic-400-normal-')) {
-                fs.writeFileSync(
-                  htmlPath,
-                  html.replace('</head>', `${tags}\n  </head>`),
-                  'utf8'
-                );
+              if (tags) {
+                html = html.replace('</head>', () => `${tags}\n  </head>`);
               }
             }
+
+            fs.writeFileSync(htmlPath, html, 'utf8');
           }
         },
       },

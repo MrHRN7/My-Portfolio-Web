@@ -1,3 +1,4 @@
+import '@fontsource/jetbrains-mono/latin-400.css';
 import { ArrowUpLeft, Check, Copy } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { parseMarkdownBlocks, type InlineNode } from '../lib/markdown';

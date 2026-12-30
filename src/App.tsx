@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { Equal, Github, Moon, Music, Sun } from 'lucide-react';
+import { Equal, Github, MessageSquare, Moon, Music, Sun } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './components/HomePage';
 import { NavigationDrawer } from './components/NavigationDrawer';
@@ -11,8 +11,9 @@ const AdminPanel = lazy(() =>
 const MusicPlayer = lazy(() =>
   import('./components/MusicPlayer').then((m) => ({ default: m.MusicPlayer }))
 );
+const loadChatWidgetModule = () => import('./components/ChatWidget');
 const ChatWidget = lazy(() =>
-  import('./components/ChatWidget').then((m) => ({ default: m.ChatWidget }))
+  loadChatWidgetModule().then((m) => ({ default: m.ChatWidget }))
 );
 const StatsPage = lazy(() =>
   import('./components/StatsPage').then((m) => ({ default: m.StatsPage }))
@@ -85,6 +86,7 @@ export default function App() {
     }
   });
   const [playerOpen, setPlayerOpen] = useState(false);
+  const [chatMounted, setChatMounted] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [clockText, setClockText] = useState<string>(() => getLocalTehranClock());
 
@@ -477,18 +479,39 @@ export default function App() {
           </Suspense>
         )}
 
-        {/* Floating AI Sales & Portfolio Assistant */}
-        <Suspense fallback={null}>
-          <ChatWidget
-            activePage={activePage}
-            activeProjectSlug={targetProjectSlug}
-            profile={profile}
-            projects={projects}
-            skills={skills}
-            experiences={experiences}
-            onNavigate={navigate}
-          />
-        </Suspense>
+        {/* Floating AI Sales & Portfolio Assistant (chunk fetched on hover/focus or first click) */}
+        {!chatMounted ? (
+          <button
+            type="button"
+            onClick={() => setChatMounted(true)}
+            onPointerEnter={() => {
+              void loadChatWidgetModule();
+            }}
+            onFocus={() => {
+              void loadChatWidgetModule();
+            }}
+            aria-label="باز کردن دستیار مشاور پروژه nr-projects"
+            aria-expanded="false"
+            data-testid="chat-launcher"
+            className="fixed bottom-4 right-4 z-40 h-11 px-3.5 sm:px-4 rounded-xl inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 active:bg-violet-700 text-white shadow-lg shadow-black/25 border border-violet-500/40 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 whitespace-nowrap"
+          >
+            <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="text-xs font-semibold hidden sm:inline">مشاور پروژه</span>
+          </button>
+        ) : (
+          <Suspense fallback={null}>
+            <ChatWidget
+              defaultOpen
+              activePage={activePage}
+              activeProjectSlug={targetProjectSlug}
+              profile={profile}
+              projects={projects}
+              skills={skills}
+              experiences={experiences}
+              onNavigate={navigate}
+            />
+          </Suspense>
+        )}
 
         {/* Drawer / Command Palette */}
         <NavigationDrawer

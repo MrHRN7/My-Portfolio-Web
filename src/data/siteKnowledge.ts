@@ -41,7 +41,7 @@ export interface KnowledgeFaq {
 export const SITE_META = {
   domain: 'nr-projects.ir',
   canonicalUrl: 'https://nr-projects.ir/',
-  brandHandle: 'nr.dev',
+  brandHandle: 'nr-projects',
   ownerNameFa: 'حمیدرضا نوری',
   ownerNameEn: 'Hamidreza Nouri',
   roleFa: 'توسعه‌دهنده فول‌استک',
@@ -73,9 +73,9 @@ export const SITE_ROUTES: SiteRouteKnowledge[] = [
     titleFa: 'معرفی (صفحه اصلی)',
     titleEn: 'Home / Introduction',
     summaryFa:
-      'صفحه اصلی پورتفولیو nr.dev شامل معرفی حمیدرضا نوری به عنوان توسعه‌دهنده فول‌استک، بیوگرافی کوتاه، دکمه‌های دسترسی سریع به نمونه‌کارها و تماس، لینک‌های شبکه‌های اجتماعی (تلگرام و اینستاگرام) و آمار زنده پورتفولیو.',
+      'صفحه اصلی پورتفولیو nr-projects شامل معرفی حمیدرضا نوری به عنوان توسعه‌دهنده فول‌استک، بیوگرافی کوتاه، دکمه‌های دسترسی سریع به نمونه‌کارها و تماس، لینک‌های شبکه‌های اجتماعی (تلگرام و اینستاگرام) و آمار زنده پورتفولیو.',
     summaryEn:
-      'Main landing page introducing Hamidreza Nouri (nr.dev), a full-stack web developer, with quick CTAs to Projects and Contact, Telegram/Instagram links, and live portfolio metrics.',
+      'Main landing page introducing Hamidreza Nouri (nr-projects), a full-stack web developer, with quick CTAs to Projects and Contact, Telegram/Instagram links, and live portfolio metrics.',
     keyTopics: ['معرفی', 'بیوگرافی', 'آمار کلی', 'شروع همکاری'],
   },
   {

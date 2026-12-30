@@ -102,19 +102,19 @@ export function HomePage({
 
         <div className="pt-10 border-t border-zinc-200/80 dark:border-zinc-800/70 grid grid-cols-3 gap-6 max-w-lg min-h-[96px]">
           <div>
-            <div className="text-2xl font-bold font-mono-num leading-8 text-zinc-900 dark:text-white">
+            <div className="text-2xl font-bold tabular-nums leading-8 text-zinc-900 dark:text-white">
               {toFaDigits(projectsCount)}+
             </div>
             <div className="text-xs leading-5 text-zinc-500 mt-1">پروژه ثبت‌شده</div>
           </div>
           <div>
-            <div className="text-2xl font-bold font-mono-num leading-8 text-zinc-900 dark:text-white">
+            <div className="text-2xl font-bold tabular-nums leading-8 text-zinc-900 dark:text-white">
               {toFaDigits(stats.totalVisits)}
             </div>
             <div className="text-xs leading-5 text-zinc-500 mt-1">بازدید پورتفولیو</div>
           </div>
           <div>
-            <div className="text-2xl font-bold font-mono-num leading-8 text-zinc-900 dark:text-white">
+            <div className="text-2xl font-bold tabular-nums leading-8 text-zinc-900 dark:text-white">
               {toFaDigits(stats.profileLikes)}
             </div>
             <div className="text-xs leading-5 text-zinc-500 mt-1">پسند بازدیدکنندگان</div>
