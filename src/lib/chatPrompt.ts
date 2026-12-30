@@ -1,12 +1,12 @@
-import { buildKnowledgeBaseText, SITE_ROUTES } from '../data/siteKnowledge';
+import { buildKnowledgeBaseText, SITE_ROUTES } from '../data/siteKnowledge.ts';
 import type {
   ChatLanguage,
   ChatMessage,
   JumpTarget,
   PageContextSnapshot,
   ProjectBriefDraft,
-} from '../types/chat';
-import type { PageId } from '../types/portfolio';
+} from '../types/chat.ts';
+import type { PageId } from '../types/portfolio.ts';
 
 export const ALLOWED_JUMP_PAGES: ReadonlySet<PageId> = new Set<PageId>([
   'home',

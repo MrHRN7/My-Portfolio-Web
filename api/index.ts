@@ -142,7 +142,6 @@ const githubLimiter = rateLimit({
 const chatLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,
   max: 25,
-  keyGenerator: (req) => req.ip || 'unknown',
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -155,7 +154,6 @@ const chatLimiter = rateLimit({
 const chatBurstLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 8,
-  keyGenerator: (req) => req.ip || 'unknown',
   standardHeaders: true,
   legacyHeaders: false,
   message: {
